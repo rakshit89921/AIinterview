@@ -1,0 +1,84 @@
+// Prisma Schema for InterviewAI
+// PostgreSQL database with UUID primary keys and cascading deletes
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  sessions InterviewSession[]
+
+  @@map("users")
+}
+
+model InterviewSession {
+  id           String   @id @default(uuid())
+  userId       String
+  role         String
+  difficulty   String
+  overallScore Float?
+  status       String   @default("in_progress") // in_progress, completed, evaluated
+  mode         String   @default("standard") // standard, behavioral, company_specific
+  company      String?  // For company-specific mode
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  questions Question[]
+
+  @@map("interview_sessions")
+}
+
+model Question {
+  id        String @id @default(uuid())
+  sessionId String
+  content   String
+  category  String // conceptual, practical, system-design, behavioral
+  order     Int
+
+  session InterviewSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  answer  Answer?
+
+  @@map("questions")
+}
+
+model Answer {
+  id         String   @id @default(uuid())
+  questionId String   @unique
+  content    String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  question   Question    @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  evaluation Evaluation?
+
+  @@map("answers")
+}
+
+model Evaluation {
+  id                 String @id @default(uuid())
+  answerId           String @unique
+  technicalScore     Float
+  communicationScore Float
+  depthScore         Float
+  strengths          Json   // string[]
+  weaknesses         Json   // string[]
+  improvedAnswer     String
+  improvementPlan    Json   // string[]
+
+  answer Answer @relation(fields: [answerId], references: [id], onDelete: Cascade)
+
+  @@map("evaluations")
+}
