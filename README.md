@@ -11,7 +11,7 @@ A production-ready SaaS-style AI mock interview platform where users select a jo
 
 ---
 
-## ✨ Features
+## Features
 
 - **AI-Generated Questions** — Tailored to role, difficulty, and company
 - **Real-Time Evaluation** — Technical, communication, and depth scoring
@@ -24,7 +24,7 @@ A production-ready SaaS-style AI mock interview platform where users select a jo
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Layer | Technology |
 |-------|-----------|
@@ -38,7 +38,7 @@ A production-ready SaaS-style AI mock interview platform where users select a jo
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 InterviewAI/
@@ -65,7 +65,7 @@ InterviewAI/
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -151,7 +151,7 @@ Visit **http://localhost:3000** 🎉
 
 ---
 
-## 🌐 Deployment
+## Deployment
 
 ### Frontend → Vercel
 
@@ -177,6 +177,3 @@ Set environment variable: `NEXT_PUBLIC_API_URL=https://your-backend.onrender.com
 
 ---
 
-## 📄 License
-
-MIT License. Built with ❤️ for developers.
