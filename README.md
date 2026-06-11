@@ -1,4 +1,4 @@
-# 🧠 InterviewAI — AI-Powered Mock Interview Platform
+# InterviewAI — AI-Powered Mock Interview Platform
 
 A production-ready SaaS-style AI mock interview platform where users select a job role, answer AI-generated questions, receive detailed evaluation, and get a personalized improvement plan.
 
