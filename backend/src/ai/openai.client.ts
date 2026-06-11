@@ -9,17 +9,23 @@ import {
   fillPrompt,
 } from './prompts';
 
-// OpenAI client singleton
+// OpenAI client singleton (configured for OpenRouter)
 let openaiClient: OpenAI | null = null;
 
 function getClient(): OpenAI {
   if (!openaiClient) {
     openaiClient = new OpenAI({
       apiKey: config.OPENAI_API_KEY,
+      baseURL: 'https://openrouter.ai/api/v1',
+      defaultHeaders: {
+        'HTTP-Referer': 'http://localhost:3000',
+        'X-Title': 'InterviewAI',
+      },
     });
   }
   return openaiClient;
 }
+
 
 // Parse JSON from AI response, handling markdown code blocks
 function parseAIResponse<T>(content: string): T {
